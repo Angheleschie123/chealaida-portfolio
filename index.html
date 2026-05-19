@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chealaida Angeles | Virtual Assistant & Customer Service Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D98C;
+    --gold-pale: #FDF8EE;
+    --dark: #1A1814;
+    --dark-mid: #2E2B26;
+    --mid: #5C5549;
+    --light: #EAE5DC;
+    --white: #FDFBF7;
+    --accent: #7B6B3D;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,251,247,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--light);
+    padding: 1rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--dark); letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex; align-items: center;
+    padding: 8rem 2.5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, #2E2B26 0%, #1A1814 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; max-width: 1100px; margin: 0 auto;
+    position: relative; z-index: 2; width: 100%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold); color: var(--dark);
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700; line-height: 1.15;
+    color: #FDFBF7; margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold-light); }
+  .hero-desc {
+    color: #A09890; font-size: 1rem;
+    line-height: 1.8; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    padding: 0.85rem 2rem; border-radius: 3px;
+    text-decoration: none; font-weight: 600;
+    font-size: 0.85rem; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid #5C5549; color: #A09890;
+    padding: 0.85rem 2rem; border-radius: 3px;
+    text-decoration: none; font-weight: 500;
+    font-size: 0.85rem; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; align-content: center;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px; padding: 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--gold-light); line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.75rem; color: #6E6560;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .hero-contact {
+    grid-column: 1 / -1;
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    border-top: 1px solid #2E2B26; padding-top: 2rem;
+  }
+  .hero-contact-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; color: #6E6560;
+  }
+  .hero-contact-item a { color: #A09890; text-decoration: none; }
+  .hero-contact-item a:hover { color: var(--gold); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 600; line-height: 1.25;
+    color: var(--dark); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--mid);
+    max-width: 560px; margin-bottom: 3.5rem;
+  }
+
+  /* SERVICES */
+  #services { background: var(--gold-pale); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: 8px; padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--gold-pale);
+    border: 1px solid #E8D9A0;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    margin-bottom: 0.6rem; color: var(--dark);
+  }
+  .service-card p { font-size: 0.9rem; color: var(--mid); }
+  .featured-service {
+    background: var(--dark);
+    border-color: var(--dark);
+    grid-column: span 2;
+  }
+  .featured-service h3, .featured-service p { color: #EAE5DC; }
+  .featured-service .service-icon { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.3); }
+  .rate-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark); font-weight: 700;
+    font-size: 1.5rem; padding: 0.4rem 1rem;
+    border-radius: 4px; margin: 1rem 0 0.5rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .rate-note { font-size: 0.8rem !important; color: #A09890 !important; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--white); }
+  .exp-timeline { position: relative; padding-left: 2rem; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0.5rem; bottom: 0;
+    width: 1px; background: var(--light);
+  }
+  .exp-item {
+    position: relative; margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--light);
+  }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .exp-dot {
+    position: absolute; left: -2.37rem; top: 0.4rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--gold);
+  }
+  .exp-meta {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .exp-company {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .exp-date {
+    font-size: 0.8rem; color: #A09890;
+    background: var(--gold-pale);
+    padding: 0.2rem 0.7rem; border-radius: 3px;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--dark); margin-bottom: 0.8rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem; color: var(--mid);
+    padding: 0.3rem 0; display: flex; gap: 0.7rem;
+  }
+  .exp-bullets li::before {
+    content: '—'; color: var(--gold); flex-shrink: 0;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--dark); }
+  #skills .section-title { color: #EAE5DC; }
+  #skills .section-sub { color: #6E6560; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-group {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px; padding: 1.5rem;
+  }
+  .skill-group-title {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .skill-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #C0B9B0;
+    font-size: 0.82rem; padding: 0.3rem 0.85rem;
+    border-radius: 20px; margin: 0.25rem;
+  }
+
+  /* INVOICE */
+  #invoice { background: var(--gold-pale); }
+  .invoice-wrapper {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: 10px;
+    max-width: 740px; margin: 0 auto;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(26,24,20,0.08);
+  }
+  .invoice-header {
+    background: var(--dark);
+    padding: 2.5rem; display: flex;
+    justify-content: space-between; align-items: flex-start;
+  }
+  .invoice-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--white);
+  }
+  .invoice-brand span { color: var(--gold); }
+  .invoice-brand-sub {
+    font-size: 0.8rem; color: #6E6560; margin-top: 0.2rem;
+  }
+  .invoice-label-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: rgba(255,255,255,0.15); letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .invoice-body { padding: 2.5rem; }
+  .invoice-meta {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; margin-bottom: 2.5rem;
+  }
+  .invoice-meta-label {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .invoice-meta-value {
+    font-size: 0.92rem; color: var(--dark); line-height: 1.7;
+  }
+  .invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+  .invoice-table th {
+    text-align: left; padding: 0.7rem 1rem;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mid); border-bottom: 1.5px solid var(--light);
+  }
+  .invoice-table td {
+    padding: 0.9rem 1rem; font-size: 0.9rem;
+    color: var(--dark); border-bottom: 1px solid var(--gold-pale);
+  }
+  .invoice-table tr:last-child td { border-bottom: none; }
+  .text-right { text-align: right; }
+  .invoice-totals { border-top: 1.5px solid var(--light); padding-top: 1.5rem; }
+  .total-row {
+    display: flex; justify-content: space-between;
+    padding: 0.35rem 0; font-size: 0.9rem; color: var(--mid);
+  }
+  .total-row.grand {
+    border-top: 1.5px solid var(--gold);
+    margin-top: 0.5rem; padding-top: 0.75rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--dark);
+  }
+  .invoice-footer {
+    background: var(--gold-pale);
+    border-top: 1px solid var(--light);
+    padding: 1.5rem 2.5rem;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .invoice-footer-note { font-size: 0.82rem; color: var(--mid); }
+  .invoice-footer-note strong { color: var(--dark); }
+  .status-badge {
+    background: #E8F5E9; color: #2E7D32;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.35rem 0.9rem; border-radius: 20px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--dark); }
+  #contact .section-title { color: #EAE5DC; }
+  #contact .section-sub { color: #6E6560; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .contact-icon-wrap {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-item-label {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.2rem;
+  }
+  .contact-item-val {
+    font-size: 0.92rem; color: #C0B9B0;
+  }
+  .contact-cta {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 2.5rem;
+  }
+  .contact-cta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: #EAE5DC;
+    margin-bottom: 1rem;
+  }
+  .contact-cta p { font-size: 0.9rem; color: #6E6560; margin-bottom: 1.5rem; }
+  .contact-cta a {
+    display: inline-block;
+    background: var(--gold); color: var(--dark);
+    padding: 0.85rem 2rem; border-radius: 3px;
+    text-decoration: none; font-weight: 600;
+    font-size: 0.85rem; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: background 0.2s;
+  }
+  .contact-cta a:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: #0E0D0B;
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: #4E4A44;
+  }
+  .footer-name span { color: var(--gold); }
+  .footer-copy { font-size: 0.8rem; color: #3E3A34; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero::before { display: none; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .featured-service { grid-column: span 1; }
+    .invoice-meta { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp 0.8s ease both; }
+  .hero-stats { animation: fadeUp 0.8s 0.2s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Chealaida <span>Angeles</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#invoice">Invoice</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">Available for Remote &amp; Hybrid Roles</div>
+      <h1>Customer Service &amp; <em>Virtual Assistant</em> Professional</h1>
+      <p class="hero-desc">Over 9 years of experience in high-volume BPO environments, supporting global clients across e-commerce, logistics, and ride-sharing platforms.</p>
+      <div class="hero-btns">
+        <a href="#invoice" class="btn-primary">View My Rates</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-contact" style="margin-top:2.5rem; display:flex; gap:2rem; flex-wrap:wrap; border-top:1px solid #2E2B26; padding-top:2rem;">
+        <div class="hero-contact-item">📍 Marikina City, Philippines</div>
+        <div class="hero-contact-item">📧 <a href="mailto:achealaida@gmail.com">achealaida@gmail.com</a></div>
+        <div class="hero-contact-item">📱 <a href="tel:+639278348369">0927-834-8369</a></div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Major Companies</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Support Channels</div>
+      </div>
+      <div class="stat-card" style="grid-column:span 3; text-align:left; padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1rem;">
+        <div style="font-size:1.8rem;">🌏</div>
+        <div>
+          <div style="font-size:0.75rem; color:#6E6560; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.2rem;">Global Clients</div>
+          <div style="font-size:0.9rem; color:#C0B9B0;">US, Canada, Australia &amp; ANZ markets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What I Offer</div>
+    <h2 class="section-title">Services &amp; Specializations</h2>
+    <p class="section-sub">Comprehensive virtual support tailored for businesses that need reliable, professional, and efficient assistance.</p>
+    <div class="services-grid">
+      <div class="service-card featured-service">
+        <div class="service-icon">⭐</div>
+        <h3>General Virtual Assistant</h3>
+        <p style="color:#A09890; margin-bottom:0.5rem;">Full-service virtual assistance covering all administrative, communication, and operational needs. My flagship offering — available remotely.</p>
+        <div class="rate-badge">$800 / month</div>
+        <p class="rate-note">Full-time equivalent · 40 hrs/week · Remote</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎧</div>
+        <h3>Customer Support</h3>
+        <p>Phone, email, and chat support across multiple platforms. High-volume, fast-resolution specialist.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Order &amp; CRM Management</h3>
+        <p>Order processing, refund handling, account management, and CRM data entry with accuracy and speed.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Technical Support</h3>
+        <p>Device troubleshooting, digital subscription issues, warranty claims, and account activation workflows.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚗</div>
+        <h3>Driver &amp; Partner Onboarding</h3>
+        <p>Document verification, account activation, and onboarding support — experienced with Uber ANZ &amp; US platforms.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Administrative &amp; HR Support</h3>
+        <p>Scheduling, records management, report preparation, compliance audits, and employee request handling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Career History</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-sub">Over 9 years supporting global brands across BPO environments.</p>
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <div class="exp-company">UnifyCx PH · GSM Outdoors US&C</div>
+          <div class="exp-date">May 2024 – Jan 2026</div>
+        </div>
+        <div class="exp-role">Technical Support &amp; Customer Service Representative</div>
+        <ul class="exp-bullets">
+          <li>Provided accurate and timely responses to product inquiries</li>
+          <li>Assisted customers in placing orders using CRM tools efficiently</li>
+          <li>Processed refunds and warranty replacements per company policies</li>
+          <li>Maintained high customer satisfaction through professional communication</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <div class="exp-company">Concentrix PH · Uber ANZ &amp; US&C</div>
+          <div class="exp-date">Nov 2020 – Feb 2024</div>
+        </div>
+        <div class="exp-role">Email &amp; Chat Support Specialist</div>
+        <ul class="exp-bullets">
+          <li>Managed driver onboarding and document verification for accurate account activation</li>
+          <li>Resolved delivery and account-related issues, improving overall user experience</li>
+          <li>Maintained high standards of professional communication with all stakeholders</li>
+          <li>Received commendations for exceptional customer service performance</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <div class="exp-company">Alorica Teleservices · Amazon US &amp; Canada</div>
+          <div class="exp-date">Oct 2016 – Nov 2019</div>
+        </div>
+        <div class="exp-role">Technical Support &amp; Customer Service Representative</div>
+        <ul class="exp-bullets">
+          <li>Assisted customers with digital subscription and device troubleshooting</li>
+          <li>Processed refunds and account adjustments in a timely manner</li>
+          <li>Maintained accurate records and documentation of customer interactions</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <div class="exp-company">Teleperformance PH · JustFly &amp; FlightHub</div>
+          <div class="exp-date">Mar 2016 – Aug 2016</div>
+        </div>
+        <div class="exp-role">Customer Service Representative – Sales</div>
+        <ul class="exp-bullets">
+          <li>Delivered excellent customer service by sourcing the best deals for clients</li>
+          <li>Assisted customers in completing sales transactions accurately and efficiently</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <div class="exp-company">Mancorp PH</div>
+          <div class="exp-date">Feb 2014 – Nov 2015</div>
+        </div>
+        <div class="exp-role">Office Assistant</div>
+        <ul class="exp-bullets">
+          <li>Assisted with day-to-day HR operations and administrative support</li>
+          <li>Handled HR-related employee requests and performed periodic file audits</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <p class="section-sub">Technically proficient across the tools that modern remote teams rely on.</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">🛠 Platforms &amp; Software</div>
+        <span class="skill-pill">Google Suite</span>
+        <span class="skill-pill">Microsoft 365</span>
+        <span class="skill-pill">Microsoft Business Central</span>
+        <span class="skill-pill">Amazon Seller Central</span>
+        <span class="skill-pill">AWS</span>
+        <span class="skill-pill">Intuit / QuickBooks</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">💬 Communication &amp; Support</div>
+        <span class="skill-pill">Phone Support</span>
+        <span class="skill-pill">Email Support</span>
+        <span class="skill-pill">Live Chat</span>
+        <span class="skill-pill">CRM Systems</span>
+        <span class="skill-pill">Ticket Management</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">🧠 Core Strengths</div>
+        <span class="skill-pill">Active Listening</span>
+        <span class="skill-pill">Problem Solving</span>
+        <span class="skill-pill">Order Processing</span>
+        <span class="skill-pill">Account Management</span>
+        <span class="skill-pill">Refund Processing</span>
+        <span class="skill-pill">Data Entry &amp; Accuracy</span>
+        <span class="skill-pill">HR Administration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVOICE -->
+<section id="invoice">
+  <div class="section-inner">
+    <div class="section-label">Billing</div>
+    <h2 class="section-title">Sample Invoice</h2>
+    <p class="section-sub">A transparent look at what engagement looks like. Rates are fixed and inclusive.</p>
+    <div class="invoice-wrapper">
+      <div class="invoice-header">
+        <div>
+          <div class="invoice-brand">Chealaida <span>Angeles</span></div>
+          <div class="invoice-brand-sub">Virtual Assistant &amp; Customer Service Professional</div>
+          <div style="margin-top:1rem; font-size:0.82rem; color:#6E6560; line-height:1.8;">
+            Marikina City, Philippines<br>
+            achealaida@gmail.com<br>
+            0927-834-8369 / 0992-680-2644
+          </div>
+        </div>
+        <div class="invoice-label-big">INVOICE</div>
+      </div>
+
+      <div class="invoice-body">
+        <div class="invoice-meta">
+          <div>
+            <div class="invoice-meta-label">Bill To</div>
+            <div class="invoice-meta-value">
+              [Client Name]<br>
+              [Company Name]<br>
+              [Address / Country]
+            </div>
+          </div>
+          <div>
+            <div class="invoice-meta-label">Invoice Details</div>
+            <div class="invoice-meta-value" style="font-size:0.85rem;">
+              <div style="display:flex; justify-content:space-between; padding:0.2rem 0; border-bottom:1px solid #EAE5DC;"><span style="color:#A09890;">Invoice No.</span><strong>#INV-2025-001</strong></div>
+              <div style="display:flex; justify-content:space-between; padding:0.2rem 0; border-bottom:1px solid #EAE5DC;"><span style="color:#A09890;">Issue Date</span><strong>June 1, 2025</strong></div>
+              <div style="display:flex; justify-content:space-between; padding:0.2rem 0; border-bottom:1px solid #EAE5DC;"><span style="color:#A09890;">Due Date</span><strong>June 15, 2025</strong></div>
+              <div style="display:flex; justify-content:space-between; padding:0.2rem 0;"><span style="color:#A09890;">Currency</span><strong>USD</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Period</th>
+              <th class="text-right">Qty</th>
+              <th class="text-right">Rate</th>
+              <th class="text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>General Virtual Assistant Services</strong><br>
+                <span style="font-size:0.8rem; color:#A09890;">Customer support, email/chat management, CRM, order processing, admin tasks</span>
+              </td>
+              <td style="color:#A09890; white-space:nowrap;">June 1–30</td>
+              <td class="text-right">1</td>
+              <td class="text-right">$800.00</td>
+              <td class="text-right"><strong>$800.00</strong></td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-size:0.85rem;">Included: Up to 40 hrs/week remote availability</span><br>
+                <span style="font-size:0.8rem; color:#A09890;">Phone · Email · Chat · CRM · Document Management</span>
+              </td>
+              <td></td><td></td><td></td>
+              <td class="text-right" style="color:#A09890; font-size:0.85rem;">Included</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="invoice-totals">
+          <div class="total-row"><span>Subtotal</span><span>$800.00</span></div>
+          <div class="total-row"><span>Tax / VAT</span><span>$0.00</span></div>
+          <div class="total-row grand"><span>Total Due</span><span>$800.00</span></div>
+        </div>
+      </div>
+
+      <div class="invoice-footer">
+        <div class="invoice-footer-note">
+          <strong>Payment Methods:</strong> PayPal · Wise · Bank Transfer (PH)<br>
+          <span>Please reference invoice number when sending payment.</span>
+        </div>
+        <div class="status-badge">✓ Ready to Issue</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Let's Work Together</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Available for remote and hybrid opportunities. Especially interested in Australian market roles.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon-wrap">📧</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val"><a href="mailto:achealaida@gmail.com" style="color:#C9A84C; text-decoration:none;">achealaida@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">📱</div>
+          <div>
+            <div class="contact-item-label">Phone / WhatsApp</div>
+            <div class="contact-item-val">0927-834-8369 · 0992-680-2644</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">Marikina City, Philippines<br><span style="font-size:0.82rem; color:#4E4A44;">Open to remote · AUS/ANZ timezone friendly</span></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">💼</div>
+          <div>
+            <div class="contact-item-label">Availability</div>
+            <div class="contact-item-val">Immediately Available<br><span style="font-size:0.82rem; color:#4E4A44;">Full-time · Remote / Hybrid</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-cta">
+        <h3>Ready to hire a reliable VA?</h3>
+        <p>With over 9 years of proven experience across global BPO environments, I bring professionalism, efficiency, and a friendly approach to every task. Let's discuss your needs.</p>
+        <a href="mailto:achealaida@gmail.com?subject=VA Inquiry – Portfolio Website">Send Me an Email →</a>
+        <div style="margin-top:1.5rem; padding:1rem; background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); border-radius:6px;">
+          <div style="font-size:0.75rem; color:#C9A84C; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.4rem;">Rate at a Glance</div>
+          <div style="font-size:1.5rem; font-family:'Playfair Display',serif; font-weight:700; color:#EAE5DC;">$800 <span style="font-size:0.9rem; color:#6E6560; font-family:'DM Sans',sans-serif; font-weight:400;">/ month</span></div>
+          <div style="font-size:0.82rem; color:#4E4A44; margin-top:0.2rem;">General VA · Full-time equivalent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Chealaida <span>Angeles</span> · Virtual Assistant Professional</div>
+  <div class="footer-copy">© 2025 · Marikina City, Philippines</div>
+</footer>
+
+</body>
+</html>
